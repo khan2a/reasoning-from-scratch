@@ -491,7 +491,7 @@ def evaluate_math500_stream(
     return num_correct, num_examples, acc
 
 def main():
-    WHICH_MODEL = "reasoning"  # or "reasoning"
+    WHICH_MODEL = "reasoning"  # "base" or "reasoning"
     device = get_device()
     model, tokenizer = load_model_and_tokenizer(
         which_model=WHICH_MODEL,
