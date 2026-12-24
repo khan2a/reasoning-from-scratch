@@ -498,17 +498,17 @@ def main():
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
     model, tokenizer = load_model_and_tokenizer(
-        which_model="base",
+        which_model="reasoning",
         device=device,
         use_compile=False
         )
 
-    raw_prompt = ("Half the value of $3x-9$ is $x+37$. "
-    "What is the value of $x$?")
-    prompt_modifier = ["\n\nLet's think step by step.", "\n\nExplain step by step."]
-    prompt = render_prompt(raw_prompt) + prompt_modifier[1]
-    print(f"Prompt:\n{prompt}\n\n")
-    print("Generating response...\n")
+    # raw_prompt = ("Half the value of $3x-9$ is $x+37$. "
+    # "What is the value of $x$?")
+    # prompt_modifier = ["\n\nLet's think step by step.", "\n\nExplain step by step."]
+    # prompt = render_prompt(raw_prompt) + prompt_modifier[1]
+    # print(f"Prompt:\n{prompt}\n\n")
+    # print("Generating response...\n")
     # response = generate_text_stream_concat_flex(
     #     model=model,
     #     tokenizer=tokenizer,
@@ -563,7 +563,7 @@ def main():
         temperature=0.8,
         top_p=0.9,
         max_new_tokens=2048,
-        prompt_suffix=prompt_modifier[1],
+        prompt_suffix="\n\nExplain step by step.",
         seed=123,
         sample_batch_size=1,
     )
